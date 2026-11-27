@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #090b1a;
+  --bg-secondary: #21112f;
+  --text-primary: #f8f5fa;
+  --text-secondary: #a9a1b8;
+  --accent-rose: #f36b91;
+  --accent-lavender: #b8a1ff;
+  --accent-champagne: #f5d6a0;
+  --glass-bg: rgba(33, 17, 47, 0.56);
+  --glass-border: rgba(248, 245, 250, 0.12);
+  --glass-highlight: rgba(184, 161, 255, 0.16);
+}
+
+html.light {
+  --bg-primary: #fff9f5;
+  --bg-secondary: #fce4ec;
+  --text-primary: #30213d;
+  --text-secondary: #6d597a;
+  --accent-rose: #d94f7c;
+  --accent-lavender: #8c6ff7;
+  --accent-champagne: #c88d32;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(48, 33, 61, 0.1);
+  --glass-highlight: rgba(217, 79, 124, 0.14);
+}
+
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.midnight-glow-bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(184, 161, 255, 0.16), transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(243, 107, 145, 0.14), transparent 40%),
+    #090b1a;
+}
+
+html.light .midnight-glow-bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(240, 235, 255, 0.95), transparent 42%),
+    radial-gradient(circle at 82% 72%, rgba(252, 228, 236, 0.9), transparent 45%),
+    #fff9f5;
+}
+
+.signature-gradient {
+  background: linear-gradient(135deg, #090b1a 0%, #21112f 45%, #45203f 75%, #7b315d 100%);
+}
+
+html.light .signature-gradient {
+  background: linear-gradient(135deg, #fff9f5 0%, #fce4ec 48%, #f0ebff 100%);
+}
+
+.primary-btn-gradient {
+  background: linear-gradient(135deg, #f36b91, #b8a1ff);
+}
+
+.glass-surface {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 161, 255, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 107, 145, 0.45);
+}
+
+/* Respect user reduced motion or explicit no-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.no-animations *,
+html.no-animations *::before,
+html.no-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
